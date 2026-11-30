@@ -25,6 +25,8 @@ export async function PUT(req: Request) {
     const latest = await readContent();
     if (latest.sha !== body.sha) return Response.json({ message: 'Someone else saved changes. Reload and try again.' }, { status: 409 });
     const clean = conform(latest.data, body.data);
+    // Keep one (blank, hidden) review so the editor can always add another with the right fields.
+    if (!clean.home.testimonials?.length) clean.home.testimonials = [{ quote: '', name: '', role: '', company: '', show: false }];
     if (session.role !== 'owner') {
       // Support staff can edit text but never prices, whatever the browser sends.
       clean.pricing = latest.data.pricing;

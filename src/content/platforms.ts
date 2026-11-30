@@ -11,7 +11,6 @@ export const platformGroups: PlatformGroup[] = [
   {
     title: 'Ecommerce',
     items: [
-      { name: 'Shopify', logo: 'shopify' },
       { name: 'WooCommerce', logo: 'woocommerce' },
       { name: 'Magento / Adobe Commerce', logo: 'magento' },
       { name: 'BigCommerce', logo: 'bigcommerce' },

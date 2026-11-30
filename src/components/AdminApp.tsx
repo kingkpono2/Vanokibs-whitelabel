@@ -9,9 +9,13 @@ type Obj = { [k: string]: Json };
 type User = { email: string; role: 'owner' | 'support' };
 
 const LOCKED = new Set(['id', 'slug', 'service']);
-const LONG = new Set(['description', 'intro', 'heroText', 'a', 'blurb', 'hours']);
+const LONG = new Set(['description', 'intro', 'heroText', 'a', 'blurb', 'hours', 'quote']);
+// Lists that always keep one entry: it is the template for "Add" (a hidden, blank review).
+const KEEP_ONE = new Set(['testimonials']);
 const LABELS: Record<string, string> = {
   heroTitle: 'Main heading', heroText: 'Intro text', heroNote: 'Small note under the buttons', faqs: 'Questions and answers', q: 'Question', a: 'Answer',
+  testimonials: 'Client reviews (shown on the homepage and service pages once switched on)', quote: 'Review text', role: 'Job title', company: 'Company',
+  show: 'Show this review on the website',
   annualMonthsCharged: 'Annual plan: months charged (12 = no discount)', payAsYouGoRate: 'Pay-as-you-go rate ($/hour)', emergencyRate: 'Emergency rate ($/hour)',
   monthly: 'Price per month ($)', hours: 'Hours', response: 'Response time', popular: 'Show as most popular', features: 'Features (one per line)',
   price: 'Price ($)', deposit: 'Deposit to start ($, 0 = pay in full)', includes: 'Included (one per line)', timeline: 'Timeline', hourBlocks: 'Prepaid hour blocks',
@@ -32,7 +36,7 @@ const TABS: Section[] = [
   { key: 'bookings', title: 'Bookings', group: 'Bookings', desc: 'Upcoming consultations and the days or times you are not available.' },
   { key: 'booking', title: 'Booking settings', group: 'Bookings', desc: 'Weekly hours, meeting length, notice period and how far ahead people can book.' },
   { key: 'brand', title: 'Company details', group: 'Website', desc: 'Website name, company name, tagline and contact details shown across the site.' },
-  { key: 'home', title: 'Homepage', group: 'Website', desc: 'Main heading, intro text and the questions and answers on the homepage.' },
+  { key: 'home', title: 'Homepage', group: 'Website', desc: 'Main heading, intro text, questions and answers, and client reviews.' },
   { key: 'services', title: 'Services', group: 'Website', desc: 'Service names, summaries and what each one includes.' },
   { key: 'pricing', title: 'Prices', group: 'Website', desc: 'Plans and prices, and whether prices are shown on the website.', ownerOnly: true },
 ];
@@ -71,7 +75,7 @@ function Field({ name, value, onChange, readOnly }: { name: string; value: Json;
           <div key={i} className="adm-item">
             <div className="adm-item__head">
               <strong>{String(item.name || item.q || `Item ${i + 1}`).slice(0, 70)}</strong>
-              {!fixed && !readOnly && <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange(items.filter((_, j) => j !== i))}>Remove</button>}
+              {!fixed && !readOnly && !(KEEP_ONE.has(name) && items.length === 1) && <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange(items.filter((_, j) => j !== i))}>Remove</button>}
             </div>
             <ObjectFields obj={item} readOnly={readOnly} onChange={(v) => onChange(items.map((x, j) => (j === i ? v : x)))} />
           </div>

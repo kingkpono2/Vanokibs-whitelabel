@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation';
 import { services, serviceBySlug } from '@/content/services';
 import { industries } from '@/content/industries';
 import { locations } from '@/content/locations';
-import { Breadcrumbs, CtaBand, FaqList, ServiceCard, Check } from '@/components/Bits';
+import { Breadcrumbs, CtaBand, FaqList, ServiceCard, Check, ProcessSteps, Reviews } from '@/components/Bits';
+import content from '@/content/editable.json';
 import { SHOW_PRICES } from '@/content/plans';
 import { JsonLd } from '@/components/JsonLd';
 import { StackChips } from '@/components/Platforms';
@@ -82,6 +83,13 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <section className="section">
+        <div className="container">
+          <div className="section-head"><span className="eyebrow">How we work</span><h2>How a {s.name.toLowerCase()} engagement runs</h2></div>
+          <ProcessSteps />
+        </div>
+      </section>
+
+      <section className="section section--soft">
         <div className="container two-col">
           <div className="section-head">
             <span className="eyebrow">FAQ</span>
@@ -95,12 +103,14 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section section--soft">
+      <section className="section">
         <div className="container">
           <div className="section-head"><span className="eyebrow">Related</span><h2>Often combined with</h2></div>
           <div className="svc-grid">{related.map((r) => <ServiceCard key={r.slug} s={r} />)}</div>
         </div>
       </section>
+
+      <Reviews reviews={content.home.testimonials} soft />
 
       <div className="section--soft"><CtaBand title={`Ready to talk about ${s.name.toLowerCase()}?`} /></div>
       <JsonLd data={[serviceLd({ name: s.name, description: s.metaDescription, path: `/services/${s.slug}` }), faqLd(s.faqs)]} />

@@ -21,7 +21,7 @@ export const industries: Industry[] = [
     image: '/images/shopping.webp',
     metaTitle: 'Ecommerce & Retail Technology Partner, Canada',
     metaDescription:
-      'Ecommerce technology for Canadian retailers: Shopify, WooCommerce and Magento stores, ERP and inventory sync, Canadian taxes and shipping, and support plans that keep stores fast during peak season.',
+      'Ecommerce technology for Canadian retailers: WooCommerce and Magento stores, ERP and inventory sync, Canadian taxes and shipping, and support plans that keep stores fast during peak season.',
     headline: 'Technology for ecommerce and retail',
     intro:
       'Canadian retailers juggle provincial taxes, bilingual customers, cross-border shipping and peak seasons like Black Friday and Boxing Day. We build and run the store, the integrations and the infrastructure behind it.',

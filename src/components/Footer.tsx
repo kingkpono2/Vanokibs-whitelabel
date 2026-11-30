@@ -11,7 +11,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <Logo name={brand.name} light />
+          <Logo name={brand.name} light sub="IT · Software · Cloud" />
           <p>{brand.description}</p>
           <p className="footer-maple">Serving businesses across Canada</p>
           {brand.email && <a href={`mailto:${brand.email}`} className="footer-contact">{brand.email}</a>}

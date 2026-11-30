@@ -29,6 +29,15 @@
         "q": "How do payments and taxes work?",
         "a": "Prices are in Canadian dollars. Pay by card through Stripe or by EFT on invoice. GST/HST or QST is added where it applies."
       }
+    ],
+    "testimonials": [
+      {
+        "quote": "",
+        "name": "",
+        "role": "",
+        "company": "",
+        "show": false
+      }
     ]
   },
   "pricing": {
@@ -187,9 +196,9 @@
         "name": "Ecommerce Store Launch",
         "price": 9500,
         "deposit": 2850,
-        "blurb": "A Shopify or WooCommerce store ready to sell across Canada.",
+        "blurb": "A WooCommerce store ready to sell across Canada.",
         "includes": [
-          "Custom storefront on Shopify or WooCommerce",
+          "Custom WooCommerce storefront",
           "Canadian taxes, shipping and payments",
           "Up to 100 products imported",
           "Analytics, email capture and launch support"
@@ -309,7 +318,7 @@
     {
       "slug": "ecommerce-development",
       "name": "Ecommerce Development",
-      "short": "Shopify, WooCommerce and Magento stores that load fast and convert.",
+      "short": "WooCommerce and Magento stores that load fast and convert.",
       "headline": "Ecommerce development for Canadian retailers",
       "intro": "Selling online in Canada means getting provincial sales tax right, shipping with Canada Post, Purolator or UPS, accepting Interac and cards, and often selling in French as well as English. We build and improve stores that handle all of it, and connect them to the inventory and accounting systems behind them.",
       "startingAt": "Store launch from $9,500; ongoing growth through a monthly plan",
