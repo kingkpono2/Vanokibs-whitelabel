@@ -31,6 +31,7 @@ export default async function ContactPage({ searchParams }: Props) {
             <div className="value"><h3>Reply within 1 business day</h3><p>{brand.hours}.</p></div>
             <div className="value"><h3>Confidential</h3><p>We are happy to sign an NDA before you share details.</p></div>
             {brand.email && <div className="value"><h3>Prefer email?</h3><p><a href={`mailto:${brand.email}`}>{brand.email}</a></p></div>}
+            {brand.phone && <div className="value"><h3>Prefer to call?</h3><p><a href={`tel:${brand.phone.replace(/[^+\d]/g, '')}`}>{brand.phone}</a></p></div>}
           </div>
         </div>
       </section>
