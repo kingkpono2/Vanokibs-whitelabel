@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { brand } from '@/content/brand';
 import { Breadcrumbs, PageHero } from '@/components/Bits';
 import { pageMeta } from '@/lib/seo';
@@ -30,6 +31,8 @@ export default function Privacy() {
           <p>You may ask to access, correct or delete your personal information, or withdraw consent, by contacting us{brand.email ? ` at ${brand.email}` : ' through our contact form'}. We respond within 30 days.</p>
           <h2>Cookies</h2>
           <p>This site does not use advertising or tracking cookies. Strictly necessary cookies may be set by our payment provider during checkout.</p>
+          <h2>Contact us</h2>
+          <p>Questions, requests or complaints about your personal information can be sent to {brand.legalName}{brand.email ? <> at <a href={`mailto:${brand.email}`}>{brand.email}</a></> : <> through our <Link href="/contact">contact form</Link></>}.</p>
           <p className="muted">This policy is a starting template and should be reviewed by your privacy officer or counsel.</p>
         </div>
       </section>

@@ -34,6 +34,8 @@ export default function Terms() {
           <p>Our total liability for any claim is limited to the fees you paid in the three months before the claim. We are not liable for indirect or consequential losses. Nothing limits liability that cannot be limited by law.</p>
           <h2>8. Governing law</h2>
           <p>These terms are governed by the laws of the province in which you are located and the federal laws of Canada that apply there.</p>
+          <h2>9. Contact</h2>
+          <p>Questions about these terms can be sent to {brand.legalName}{brand.email ? <> at <a href={`mailto:${brand.email}`}>{brand.email}</a></> : <> through our <Link href="/contact">contact form</Link></>}.</p>
           <p className="muted">These terms are a starting template and should be reviewed by your legal counsel before use.</p>
         </div>
       </section>
